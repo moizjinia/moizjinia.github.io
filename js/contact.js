@@ -2,10 +2,15 @@
 // Only the resume page and its PDF downloads use this link.
 const portfolioUrl = 'https://moizjinia.github.io';
 
+// About page only. A bare domain is opened over HTTPS.
+const secondPortfolioUrl = 'https://abdulmoizdevs.github.io';
+
 function getPortfolioURL(value) {
-  if (!value.trim()) return '';
+  const input = value.trim();
+  if (!input) return '';
+  const bareDomain = /^(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#]|$)/i.test(input);
   try {
-    const url = new URL(value.trim());
+    const url = new URL(bareDomain ? 'https://' + input : input);
     if (['https:', 'http:'].includes(url.protocol) && !url.username && !url.password) {
       return url.href;
     }
@@ -16,6 +21,17 @@ function getPortfolioURL(value) {
 }
 
 const resumePortfolio = getPortfolioURL(portfolioUrl);
+
+const secondPortfolioLink = document.querySelector('.second-portfolio');
+if (secondPortfolioLink) {
+  const url = getPortfolioURL(secondPortfolioUrl);
+  if (url) {
+    secondPortfolioLink.href = url;
+    secondPortfolioLink.querySelector('.portfolio-domain').textContent =
+      new URL(url).hostname.replace(/^www\./, '');
+    secondPortfolioLink.hidden = false;
+  }
+}
 
 // Public contact details shared by every page. Use a phone number with country
 // code and just the username (or a full profile URL) for each social network.

@@ -403,10 +403,16 @@ main { flex: 1; }
   align-items: center;
   justify-content: space-between;
 }
+.about-profile {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(1.65rem, 3vw, 2.3rem);
+}
 .portrait {
   width: 88%;
   max-width: 21rem;
-  justify-self: center;
   padding: .85rem .85rem .65rem;
   border-radius: .25rem;
   transform: rotate(-3deg);
@@ -443,6 +449,52 @@ main { flex: 1; }
 .about-copy p { text-wrap: pretty; }
 .about-copy p + p { margin-top: 1rem; }
 .about-copy .actions { gap: 1.8rem; margin-top: 2rem; }
+
+/* Second portfolio link below the portrait */
+.second-portfolio {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.55rem, 1vw, .9rem);
+  width: min(100%, 22rem);
+  padding: clamp(.8rem, 1.5vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--tint);
+  transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+}
+.portfolio-icon {
+  width: clamp(2rem, 3.3vw, 2.85rem);
+  height: auto;
+  transform: rotate(-6deg);
+}
+.second-portfolio strong {
+  display: block;
+  line-height: 1.25;
+  font-size: clamp(1rem, 1.38vw, 1.15rem);
+  letter-spacing: -.035em;
+}
+.portfolio-domain {
+  display: block;
+  margin-top: .2rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: .875rem;
+  color: var(--accent-ink);
+}
+.portfolio-arrow { transition: transform .25s var(--ease); }
+.second-portfolio:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+.second-portfolio:is(:hover, :focus-visible) .portfolio-arrow { transform: translate(2px, -2px); }
+@media (min-width: 721px) and (max-width: 855px) {
+  .second-portfolio { padding-inline: .6rem; gap: .4rem; }
+  .portfolio-domain { font-size: clamp(.78rem, 1.72vw, .875rem); letter-spacing: -.025em; }
+  .portfolio-arrow { width: 1.1rem; }
+}
 
 /* Work experience */
 .experience { padding-bottom: var(--section-space); }
